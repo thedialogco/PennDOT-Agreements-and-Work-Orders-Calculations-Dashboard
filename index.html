@@ -1322,8 +1322,9 @@ function calculateLabor() {
 
   const esc = parseFloat(escRaw) / 100;
 
-  // K = (1 + oh) × (1 + esc + profit)
-  const K = (1 + oh) * (1 + esc + profit);
+  // Total = payroll × (1 + oh) × (1 + profit) × (1 + esc)
+  // Escalation applies to direct labor + overhead + profit (per ECMS).
+  const K = (1 + oh) * (1 + profit) * (1 + esc);
 
   // Gather tasks
   const tasks = [];
@@ -1480,8 +1481,8 @@ function renderLaborResults(tasks, finalRows, target, oh, esc, profit, K, warnin
       const hours   = fr ? fr.hours : 0;
       const payroll = hours * s.rate;
       const ohAmt   = payroll * oh;
-      const escAmt  = (payroll + ohAmt) * esc;
       const proAmt  = (payroll + ohAmt) * profit;
+      const escAmt  = (payroll + ohAmt + proAmt) * esc;
       const totCost = payroll + ohAmt + escAmt + proAmt;
 
       grandHours   += hours;
